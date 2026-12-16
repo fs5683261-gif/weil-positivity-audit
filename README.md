@@ -24,5 +24,6 @@ for all n, T is equivalent in difficulty to Weil's criterion.
 
 MIT licence.
 
-Gram determinants from the arithmetic side: Delta_2(T) > 0 for
-T = 0.001..0.05, det M_3(T) > 0 for T = 0.005..0.1.
+Gram determinants from the arithmetic side, also printed by
+`audit_e.py`: Delta_2(T) > 0 at T = 0.001, 0.002, 0.005, 0.01, 0.02,
+0.05, and det M_3(T) > 0 at T = 0.005, 0.01, 0.02, 0.05, 0.1.

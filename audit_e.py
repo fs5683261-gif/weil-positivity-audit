@@ -88,6 +88,24 @@ def s_n(n, T):
     ) / (pi * T ** (n + mpf("0.5")))
     return discrete + prime + arch
 
+_E_CACHE = {}
+
+def E(T):
+    """E(T) from the arithmetic side only (the n = 0 case)."""
+    key = mpf(T)
+    if key not in _E_CACHE:
+        _E_CACHE[key] = s_n(0, key)
+    return _E_CACHE[key]
+
+def gram_det(ts):
+    """det of M_ij = E((t_i + t_j)/2), arithmetic side only."""
+    from mpmath import matrix, det
+    M = matrix(len(ts), len(ts))
+    for i, ti in enumerate(ts):
+        for j, tj in enumerate(ts):
+            M[i, j] = E((mpf(ti) + mpf(tj)) / 2)
+    return det(M)
+
 if __name__ == "__main__":
     print(f"prime-power terms: {len(TERMS)}")
     cases = [(T, range(5)) for T in ("0.01", "0.02", "0.05")]
@@ -101,3 +119,12 @@ if __name__ == "__main__":
             print(f"T={T:>6}  n={n}  (-1)^n E^(n)(T) = {mp.nstr(v, 12)}")
     print(f"\n{positive} of {total} values positive. "
           "Numerical evidence only, not a proof of RH.")
+
+    print("\nGram determinants, arithmetic side only:")
+    for T in ("0.001", "0.002", "0.005", "0.01", "0.02", "0.05"):
+        d2 = gram_det([T, 2 * mpf(T)])
+        print(f"T={T:>6}  Delta_2(T) = {mp.nstr(d2, 12)}")
+    for T in ("0.005", "0.01", "0.02", "0.05", "0.1"):
+        t = mpf(T)
+        d3 = gram_det([t, 3 * t / 2, 2 * t])
+        print(f"T={T:>6}  det M_3(T) = {mp.nstr(d3, 12)}")
