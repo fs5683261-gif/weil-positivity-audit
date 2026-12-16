@@ -23,3 +23,6 @@ positivity is necessary, not sufficient, and complete monotonicity
 for all n, T is equivalent in difficulty to Weil's criterion.
 
 MIT licence.
+
+Gram determinants from the arithmetic side: Delta_2(T) > 0 for
+T = 0.001..0.05, det M_3(T) > 0 for T = 0.005..0.1.
