@@ -27,3 +27,17 @@ MIT licence.
 Gram determinants from the arithmetic side, also printed by
 `audit_e.py`: Delta_2(T) > 0 at T = 0.001, 0.002, 0.005, 0.01, 0.02,
 0.05, and det M_3(T) > 0 at T = 0.005, 0.01, 0.02, 0.05, 0.1.
+
+## Concentrated families at G = 1000
+
+Four square test functions `h = phi^2` concentrated near `r = +/-1000`
+(original Gaussian, node, cubic node, sine-Gauss), calibrated against
+the explicit formula at a verified height. Scripts
+`weil_sigma07_auditado.py`, `weil_nodo_auditado.py`, `weil_tercera.py`
+and `weil_seno.py` (mpmath, prime powers to `p^m <= e^14`) print the
+background `D + P + A`, centre quartet coefficient, prime-tail bound
+and quadrature error estimate. See `nota_familias_concentradas.md`,
+`nota_seno_gauss_completa.md` and `mapa_ruido_bandas.md` for the
+derivations, comparison, zero-side closure and limits. Calibration
+and sensitivity only: not a detection or exclusion criterion, and not
+a proof of RH.
