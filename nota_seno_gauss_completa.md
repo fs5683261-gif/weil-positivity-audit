@@ -28,8 +28,8 @@ nodo `(r-G)^2` de ancho `s = 0.7`, para todo `s3`.
 
 Fuera del centro, con `delta = gamma - G`, el coeficiente de `eps^2`
 es `-2*h''(G+delta)` (término principal). La ventana donde conserva
-el signo negativo es `|delta| <~ 0.357` para `s3 = 0.7`, `0.426` para
-`s3 = 1` y `0.510` para `s3 = 2` (familia con nodo: `0.464`;
+el signo negativo es `|delta| <~ 0.285` para `s3 = 0.5`, `0.324` para `s3 = 0.6`,
+`0.357` para `s3 = 0.7`, `0.426` para `s3 = 1` y `0.510` para `s3 = 2` (familia con nodo: `0.464`;
 cúbica `P(x)=x-x^3/10`: `0.389`; sin nodo: `0.7`).
 
 ## Lado primo
@@ -52,12 +52,15 @@ en las familias comparadas.
 
 | s3 | fondo D+P+A | P | A | cola prima <= | err. quad ~ |
 |----|-------------|---|---|---------------|-------------|
+| 0.5 | 0.330369026783 | -0.3164064957 | 0.646775522455 | 6.96e-5 | 8.76e-34 |
+| 0.6 | 0.595313093203 | -0.3390423937 | 0.934355486929 | 5.88e-8 | 1.92e-34 |
 | 0.7 | 0.926087817029 | -0.2981148822 | 1.22420269922 | 1.52e-11 | 3.53e-34 |
 | 1 | 1.90402737948 | -0.08442009185 | 1.98844747134 | 1.8e-25 | 2.54e-33 |
 | 2 | 4.28512199632 | 0.2399464028 | 4.04517559352 | 1.13e-106 | 2.41e-34 |
 
 La cota de cola prima es cruda (envolvente gaussiana desplazada y
-`Lambda(n) <= log n`). El error de `quad` es la estimación que
+`Lambda(n) <= log n`); en `s3 = 0.5` no garantiza los dígitos
+impresos del fondo (ver cierre abajo). El error de `quad` es la estimación que
 devuelve mpmath, no una cota certificada. La integral arquimediana se
 corta en `G + 12*s3`; los puntos de quiebre suponen `G > 24*s3`.
 
@@ -68,12 +71,14 @@ Con los primeros 2010 ceros (`gamma` hasta 2525.688, mpmath
 
 | s3 | lado de ceros | diferencia |
 |----|---------------|------------|
+| 0.5 | 0.330369039742933 | 1.3e-8 |
+| 0.6 | 0.595313093210333 | 7.33e-12 |
 | 0.7 | 0.926087817028599 | -8.79e-16 |
 | 1 | 1.90402737948388 | -2.52e-28 |
 | 2 | 4.28512199631802 | 1.38e-28 |
 
-La diferencia en `s3 = 0.7` es del tamaño de la cola prima truncada
-en `u = 14`. Este cierre verifica la identidad a altura conocida; no
+Las diferencias en `s3 <= 0.7` son del tamaño de la cola prima
+truncada en `u = 14`. Este cierre verifica la identidad a altura conocida; no
 aporta evidencia sobre ceros no verificados.
 
 ## Comparación e interpretación
@@ -96,7 +101,7 @@ contribución positiva de los demás ceros.
 ## Reproducción
 
 Script: `weil_seno.py`, sha256
-`840d3e9a9b414783f50dcd2f616debfd15749816881554f7e952381744db3300`.
+`31ac130b5dd60e51346dad5401172cef393500aaa85368002469a33737fb2a0e`.
 Requiere mpmath. Corrido en la máquina de Muse y en el teléfono de
-Serafin (Pydroid), con salida idéntica dígito por dígito en las tres
+Serafin (Pydroid), con salida idéntica dígito por dígito en las cinco
 filas el 2026-12-23.

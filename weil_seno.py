@@ -82,7 +82,7 @@ def arith(s3_text):
 
 
 if __name__ == '__main__':
-    for s3 in ('0.7', '1', '2'):
+    for s3 in ('0.5', '0.6', '0.7', '1', '2'):
         d, p, a, aerr = arith(s3)
         total = (d + p + a).real
         print(f"s3={s3} fondo={mp.nstr(total, 12)} P={mp.nstr(p, 10)} "

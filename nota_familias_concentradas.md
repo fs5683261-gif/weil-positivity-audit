@@ -75,7 +75,7 @@ Cada script requiere mpmath y se corre tal cual
 - `weil_tercera.py`:
   `55ae4e7537b6659db03335d7ba94753fc91cea00a7c638cbc5b9dc272b90b5d9`
 - `weil_seno.py`:
-  `840d3e9a9b414783f50dcd2f616debfd15749816881554f7e952381744db3300`
+  `31ac130b5dd60e51346dad5401172cef393500aaa85368002469a33737fb2a0e`
 
 La original y la seno-Gauss corrieron idénticas dígito por dígito en
 la máquina de Muse y en el teléfono de Serafin (Pydroid, 2026-12-23);
