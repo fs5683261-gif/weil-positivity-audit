@@ -1,0 +1,37 @@
+name: Weil families audit
+
+on:
+  push:
+    paths:
+      - 'weil_*.py'
+      - 'cierre_ceros.py'
+      - 'gamma_zetazero_dps35.csv'
+      - '.github/workflows/audit.yml'
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install mpmath
+        run: pip install mpmath
+      - name: Zero-side closure
+        run: python cierre_ceros.py | tee cierre_ceros.log
+      - name: Original family
+        run: python weil_sigma07_auditado.py | tee weil_sigma07_auditado.log
+      - name: Node family
+        run: python weil_nodo_auditado.py | tee weil_nodo_auditado.log
+      - name: Cubic family
+        run: python weil_tercera.py | tee weil_tercera.log
+      - name: Sine-Gauss family
+        run: python weil_seno.py | tee weil_seno.log
+      - name: Upload logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-logs
+          path: '*.log'
