@@ -38,6 +38,8 @@ and `weil_seno.py` (mpmath, prime powers to `p^m <= e^14`) print the
 background `D + P + A`, centre quartet coefficient, prime-tail bound
 and quadrature error estimate. See `nota_familias_concentradas.md`,
 `nota_seno_gauss_completa.md` and `mapa_ruido_bandas.md` for the
-derivations, comparison, zero-side closure and limits. Calibration
+derivations, comparison, zero-side closure (`cierre_ceros.py` with
+`gamma_zetazero_dps35.csv`, first 2010 zeros from mpmath `zetazero`
+at dps=35) and limits. Calibration
 and sensitivity only: not a detection or exclusion criterion, and not
 a proof of RH.
