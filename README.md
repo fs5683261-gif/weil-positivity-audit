@@ -40,6 +40,8 @@ and quadrature error estimate. See `nota_familias_concentradas.md`,
 `nota_seno_gauss_completa.md` and `mapa_ruido_bandas.md` for the
 derivations, comparison, zero-side closure (`cierre_ceros.py` with
 `gamma_zetazero_dps35.csv`, first 2010 zeros from mpmath `zetazero`
-at dps=35) and limits. Calibration
+at dps=35), inflection-window verification (`verificacion_hpp.py`,
+zeros of `h''(G+delta)` for the four families) and limits.
+Dependencies are pinned in `requirements.txt` (mpmath==1.2.1). Calibration
 and sensitivity only: not a detection or exclusion criterion, and not
 a proof of RH.
