@@ -5,6 +5,8 @@ on:
     paths:
       - 'weil_*.py'
       - 'cierre_ceros.py'
+      - 'verificacion_hpp.py'
+      - 'requirements.txt'
       - 'gamma_zetazero_dps35.csv'
       - '.github/workflows/audit.yml'
   workflow_dispatch:
@@ -18,8 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install mpmath
-        run: pip install mpmath
+      - name: Install mpmath (pinned)
+        run: pip install -r requirements.txt
       - name: Zero-side closure
         run: python cierre_ceros.py | tee cierre_ceros.log
       - name: Original family
@@ -30,6 +32,17 @@ jobs:
         run: python weil_tercera.py | tee weil_tercera.log
       - name: Sine-Gauss family
         run: python weil_seno.py | tee weil_seno.log
+      - name: Inflection windows
+        run: python verificacion_hpp.py | tee verificacion_hpp.log
+      - name: Results summary
+        run: |
+          {
+            echo "## Weil families audit results"
+            echo
+            echo '```'
+            cat cierre_ceros.log weil_sigma07_auditado.log weil_nodo_auditado.log weil_tercera.log weil_seno.log verificacion_hpp.log
+            echo '```'
+          } | tee resumen_resultados.log >> "$GITHUB_STEP_SUMMARY"
       - name: Upload logs
         uses: actions/upload-artifact@v4
         with:
